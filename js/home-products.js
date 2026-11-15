@@ -1,10 +1,13 @@
+// 1. Контейнер товаров на главной странице.
 const homeGrid = document.querySelector('#popular .products-grid');
 
 if (homeGrid && typeof products !== 'undefined') {
+  // 2. Обновление цен первых четырёх карточек, уже записанных в HTML.
   Array.from(homeGrid.querySelectorAll('.product-card')).slice(0, 4).forEach((card, index) => {
     const price = card.querySelector('.product-card__price');
     if (price) price.textContent = products[index].priceLabel;
   });
+  // 3. Создание остальных карточек из массива products.
   for (const product of products.slice(4)) {
     const card = document.createElement('article');
     card.classList.add('product-card');

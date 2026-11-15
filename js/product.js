@@ -2,6 +2,7 @@
 const moreProducts = document.querySelector('[data-more-products]');
 
 if (moreProducts && typeof products !== 'undefined') {
+  // 1. Обновление цен первых четырёх битов в существующей разметке.
   for (const product of products.slice(0, 4)) {
     const article = document.getElementById(product.code);
     if (!article) continue;
@@ -11,6 +12,7 @@ if (moreProducts && typeof products !== 'undefined') {
       .find((row) => row.querySelector('th')?.textContent.trim() === 'Стоимость');
     if (costRow) costRow.querySelector('td').textContent = product.priceLabel;
   }
+  // 2. Создание подробных карточек остальных битов.
   const additionalProducts = products.slice(4);
   for (const product of additionalProducts) {
     const article = document.createElement('article');
@@ -66,6 +68,7 @@ if (moreProducts && typeof products !== 'undefined') {
     order.textContent = 'Оставить заявку';
     actions.append(listen, order);
     content.append(title, author, description, price, actions);
+    // 3. Таблица характеристик текущего бита.
     const tableWrapper = document.createElement('div');
     tableWrapper.classList.add('table-wrapper');
     tableWrapper.tabIndex = 0;
@@ -99,6 +102,7 @@ if (moreProducts && typeof products !== 'undefined') {
     article.append(preview, content, tableWrapper);
     moreProducts.append(article);
   }
+  // 4. Прокрутка к динамической карточке по якорю #beat-06.
   const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
   if (target && additionalProducts.some((product) => product.code === target.id)) {
     window.addEventListener('load', () => target.scrollIntoView(), { once: true });

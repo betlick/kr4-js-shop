@@ -1,3 +1,4 @@
+// 1. Элементы каталога: карточки, поиск, фильтры и сообщения.
 const productsContainer = document.querySelector('[data-products-container]');
 const searchInput = document.querySelector('[data-catalog-search]');
 const categorySelect = document.querySelector('[data-catalog-category]');
@@ -7,9 +8,11 @@ const catalogEmpty = document.querySelector('[data-catalog-empty]');
 const filtersForm = document.querySelector('[data-catalog-filters]');
 
 if (productsContainer && filtersForm && searchInput && categorySelect && sortSelect && catalogCount && catalogEmpty && typeof products !== 'undefined') {
+  // 2. Текущие настройки поиска, категории и сортировки.
   const state = { query: '', category: 'all', sort: 'default' };
   const formatPrice = (value) => `${new Intl.NumberFormat('ru-RU').format(value)} ₽`;
 
+  // 3. Поиск по названию, фильтрация по artists/isFree и сортировка.
   function prepareProducts() {
     const query = state.query.trim().toLocaleLowerCase('ru');
     let result = products.filter((product) => product.title.toLocaleLowerCase('ru').includes(query));
@@ -22,6 +25,7 @@ if (productsContainer && filtersForm && searchInput && categorySelect && sortSel
     return result;
   }
 
+  // 4. Создание одной карточки через DOM.
   function createCard(product) {
     const card = document.createElement('article');
     card.classList.add('product-card');
@@ -75,6 +79,7 @@ if (productsContainer && filtersForm && searchInput && categorySelect && sortSel
     return card;
   }
 
+  // 5. Обновление карточек, плееров, счётчика и пустого состояния.
   function render() {
     const visible = prepareProducts();
     productsContainer.replaceChildren(...visible.map(createCard));
@@ -82,6 +87,7 @@ if (productsContainer && filtersForm && searchInput && categorySelect && sortSel
     catalogCount.textContent = `Найдено: ${visible.length}`;
     catalogEmpty.hidden = visible.length > 0;
   }
+  // 6. Таблица сравнения всех товаров.
   const comparisonBody = document.querySelector('#comparison .product-table tbody');
   if (comparisonBody) {
     const rows = products.map((product) => {
@@ -109,6 +115,7 @@ if (productsContainer && filtersForm && searchInput && categorySelect && sortSel
     const headings = document.querySelectorAll('#comparison .product-table thead th');
     if (headings[1]) headings[1].textContent = 'Автор';
   }
+  // 7. События поиска, категории и сортировки: меняем state и обновляем каталог.
   searchInput.addEventListener('input', (event) => {
     state.query = event.target.value;
     render();
@@ -121,6 +128,7 @@ if (productsContainer && filtersForm && searchInput && categorySelect && sortSel
     state.sort = event.target.value;
     render();
   });
+  // 8. Отмена отправки фильтров и сброс настроек.
   filtersForm.addEventListener('submit', (event) => event.preventDefault());
   filtersForm.addEventListener('reset', () => {
     state.query = '';
@@ -128,6 +136,7 @@ if (productsContainer && filtersForm && searchInput && categorySelect && sortSel
     state.sort = 'default';
     render();
   });
+  // 9. Заказ: один обработчик на контейнере, поиск товара по id, открытие формы.
   productsContainer.addEventListener('click', (event) => {
     const button = event.target.closest('[data-product-id]');
     if (!button) return;
@@ -144,5 +153,6 @@ if (productsContainer && filtersForm && searchInput && categorySelect && sortSel
       window.location.href = `order.html?product=${encodeURIComponent(product.code)}`;
     }
   });
+  // 10. Первоначальный вывод каталога.
   render();
 }

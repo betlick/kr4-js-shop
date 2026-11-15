@@ -1,4 +1,5 @@
 // CSS вращает одну статичную картинку и на мобильных браузерах.
+// 1. Пластинка: переключение вращения и текста кнопки.
 const recordToggle = document.querySelector(".record-art__toggle");
 const recordArt = document.querySelector(".record-art");
 if (recordToggle && recordArt) {
@@ -19,6 +20,7 @@ if (recordToggle && recordArt) {
 }
 
 // Прокрутка поддерживает свайп; крайние копии кадров замыкают карусель без обратного пролистывания.
+// 2. Галерея: слайды, управление, зацикливание и автопереключение.
 const galleryTrack = document.querySelector(".photo-gallery__track");
 const galleryControls = document.querySelector(".photo-gallery__controls");
 if (galleryTrack && galleryControls) {
@@ -34,6 +36,7 @@ if (galleryTrack && galleryControls) {
   let isInView = false;
   let autoplayTimer;
 
+  // 2.1. Номер слайда и активная точка.
   const updateControls = (index) => {
     currentIndex = index;
     counter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
@@ -42,6 +45,7 @@ if (galleryTrack && galleryControls) {
       else dot.removeAttribute("aria-current");
     });
   };
+  // 2.2. Мгновенный и плавный переходы между слайдами.
   const jumpToSlot = (slot) => {
     galleryTrack.style.scrollBehavior = "auto";
     galleryTrack.style.scrollSnapType = "none";
@@ -58,6 +62,7 @@ if (galleryTrack && galleryControls) {
       behavior: reducedMotion.matches ? "auto" : "smooth",
     });
   };
+  // 2.3. Таймер автопереключения.
   const scheduleAutoplay = () => {
     clearTimeout(autoplayTimer);
     autoplayTimer = setTimeout(() => {
@@ -73,6 +78,7 @@ if (galleryTrack && galleryControls) {
     scheduleAutoplay();
   };
 
+  // 2.4. Крайние копии слайдов для зацикливания.
   const firstClone = slides[0].cloneNode(true);
   const lastClone = slides[slides.length - 1].cloneNode(true);
   [firstClone, lastClone].forEach((clone) => {
@@ -83,6 +89,7 @@ if (galleryTrack && galleryControls) {
   galleryTrack.append(firstClone);
   jumpToSlot(1);
 
+  // 2.5. События кнопок, прокрутки, клавиатуры и изменения окна.
   previous.addEventListener("click", () => moveTo(currentIndex - 1));
   next.addEventListener("click", () => moveTo(currentIndex + 1));
   dots.forEach((dot, index) => dot.addEventListener("click", () => moveTo(index)));
@@ -104,6 +111,7 @@ if (galleryTrack && galleryControls) {
   window.addEventListener("resize", () => {
     jumpToSlot(currentIndex + 1);
   });
+  // 2.6. Наблюдение за видимостью галереи.
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       isInView = entry.isIntersecting;
@@ -117,6 +125,7 @@ if (galleryTrack && galleryControls) {
 }
 
 // Ссылка «Наверх» остаётся доступной при прокрутке и не закрывает начало страницы.
+// 3. Ссылка «Наверх»: видимость зависит от прокрутки страницы.
 const backToTop = document.querySelector(".back-to-top");
 if (backToTop) {
   const updateBackToTop = () => {

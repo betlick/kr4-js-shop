@@ -1,6 +1,7 @@
 // Один способ показа всех битов: встроенный плеер или ссылка, если встраивание недоступно.
 const youtubePlayers = [];
 
+// 1. Получение ID видео из ссылки или iframe.
 function getVideoId(preview) {
   const source = preview.querySelector('iframe')?.src || preview.querySelector('a[href*="youtu"]')?.href;
   if (!source) return null;
@@ -8,6 +9,7 @@ function getVideoId(preview) {
   return url.searchParams.get('v') || url.pathname.split('/embed/')[1]?.split('/')[0] || null;
 }
 
+// 2. Регистрация плееров: при запуске одного ставим остальные на паузу.
 function registerYoutubePlayers() {
   if (!window.YT?.Player) return;
   youtubePlayers.splice(0, youtubePlayers.length, ...youtubePlayers.filter((player) => player.getIframe()?.isConnected));
@@ -28,6 +30,7 @@ function registerYoutubePlayers() {
   });
 }
 
+// 3. Создание встроенного плеера или внешней ссылки по данным товара.
 function makePreview(preview) {
   const id = getVideoId(preview);
   if (!id || typeof products === 'undefined') return;
@@ -72,6 +75,7 @@ function makePreview(preview) {
   preview.replaceChildren(frame, fallback);
 }
 
+// 4. Обработка новых превью после создания карточек.
 function setupPreviews() {
   document.querySelectorAll('.product-card .beat-preview:not([data-ready]), .product-detail .beat-preview:not([data-ready])').forEach((preview) => {
     preview.dataset.ready = 'true';
@@ -80,6 +84,7 @@ function setupPreviews() {
   registerYoutubePlayers();
 }
 
+// 5. Первоначальный запуск, обновления каталога и загрузка YouTube API.
 document.addEventListener('beat:rendered', setupPreviews);
 setupPreviews();
 window.onYouTubeIframeAPIReady = registerYoutubePlayers;
