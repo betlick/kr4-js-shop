@@ -1,0 +1,82 @@
+/* Корзина и её счётчик в общей навигации. */
+.site-nav__link--cart {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+.cart-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding-inline: 4px;
+  background: var(--color-primary-dark);
+  color: #fff;
+  font-size: 13px;
+}
+.cart-notice {
+  position: fixed;
+  bottom: 20px;
+  left: 16px;
+  z-index: 100;
+  max-width: min(440px, calc(100vw - 32px));
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  box-shadow: 0 4px 20px #23181526;
+  overflow-wrap: anywhere;
+}
+.cart-notice:empty { display: none; }
+.cart-items { display: grid; gap: 16px; }
+.cart-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 20px;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.cart-item__title {
+  margin: 0;
+  font: 700 19px/1.4 Arial, sans-serif;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.cart-item__title a { color: var(--color-text); }
+.cart-item__info p { margin: 8px 0 0; color: var(--color-muted); }
+.cart-item__controls { display: flex; gap: 8px; align-items: center; }
+.cart-item__step { width: 44px; padding-inline: 0; }
+.cart-item__quantity { min-width: 24px; text-align: center; font-weight: 700; }
+.cart-item__subtotal { white-space: nowrap; }
+.cart-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+}
+.cart-summary__total { margin: 0; font-size: 24px; }
+.cart-empty {
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+.cart-summary[hidden], .cart-empty[hidden] { display: none; }
+.order-form__field[hidden] { display: none; }
+.product-detail__actions { flex-wrap: wrap; }
+.button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 767px) {
+  .site-nav__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .cart-item { grid-template-columns: minmax(0, 1fr) auto; padding: 16px; gap: 16px; }
+  .cart-item__info { grid-column: 1 / -1; }
+  .cart-item > .button { grid-column: 1 / -1; }
+  .cart-summary { padding: 16px; }
+}

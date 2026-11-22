@@ -5,6 +5,47 @@ const selectedProduct = document.querySelector('#selected-product');
 const successMessage = document.querySelector('#success-message');
 
 if (orderForm && selectedProduct && successMessage) {
+  // Корзина хранит только id и количество; сведения о товарах берём из data.js.
+  const cartPanel = document.querySelector('[data-order-cart]');
+  let cartItems = [];
+  if (cartPanel && new URLSearchParams(window.location.search).get('cart') === '1') {
+    try {
+      const stored = JSON.parse(localStorage.getItem('beat-store-cart') || '[]');
+      if (Array.isArray(stored)) {
+        const seen = new Set();
+        cartItems = stored.filter((item) => {
+          if (!item || !Number.isInteger(item.productId) || !Number.isInteger(item.quantity)) return false;
+          if (item.quantity < 1 || item.quantity > 99 || seen.has(item.productId)) return false;
+          const product = products.find((candidate) => candidate.id === item.productId);
+          if (!product || !product.isAvailable) return false;
+          seen.add(item.productId);
+          return true;
+        });
+      }
+    } catch { cartItems = []; }
+    if (cartItems.length) {
+      cartPanel.hidden = false;
+      const lines = cartItems.map((item) => {
+        const product = products.find((candidate) => candidate.id === item.productId);
+        const line = document.createElement('li');
+        line.textContent = `${product.title} — ${item.quantity} шт. × ${product.price} ₽`;
+        return line;
+      });
+      cartPanel.querySelector('[data-order-cart-items]').replaceChildren(...lines);
+      const total = cartItems.reduce((sum, item) => {
+        const product = products.find((candidate) => candidate.id === item.productId);
+        return sum + product.price * item.quantity;
+      }, 0);
+      cartPanel.querySelector('[data-order-cart-total]').textContent = `${new Intl.NumberFormat('ru-RU').format(total)} ₽`;
+      selectedProduct.closest('.order-form__field').hidden = true;
+      selectedProduct.disabled = true;
+      selectedProduct.required = false;
+    } else {
+      const warning = document.createElement('p');
+      warning.textContent = 'Корзина пуста. Добавьте товары или выберите один бит ниже.';
+      cartPanel.before(warning);
+    }
+  }
   // 1. Подписи товаров в выпадающем списке.
   if (typeof products !== 'undefined') {
     Array.from(selectedProduct.options).forEach((option) => {
@@ -75,7 +116,9 @@ if (orderForm && selectedProduct && successMessage) {
     // Показываем ошибки сразу у всех полей, даже если первое уже неверно.
     fields.forEach(setFieldError);
     if (firstInvalid) return firstInvalid.focus();
-    const productName = selectedProduct.selectedOptions[0].textContent.trim();
+    const productName = cartItems.length
+      ? `${cartItems.reduce((sum, item) => sum + item.quantity, 0)} бит(ов) из корзины`
+      : selectedProduct.selectedOptions[0].textContent.trim();
     orderForm.reset();
     orderDialog?.close();
     successMessage.textContent = `Заявка на «${productName}» подготовлена. Данные не отправлены на сервер.`;

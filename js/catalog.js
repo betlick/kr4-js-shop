@@ -74,7 +74,7 @@ if (productsContainer && filtersForm && searchInput && categorySelect && sortSel
     order.dataset.productId = String(product.id);
     order.textContent = 'Заказать';
     order.disabled = !product.isAvailable;
-    actions.append(details, order);
+    actions.append(details, createCartButton(product), order);
     card.append(preview, category, title, description, price, actions);
     return card;
   }

@@ -51,7 +51,7 @@ if (homeGrid && typeof products !== 'undefined') {
     order.type = 'button';
     order.dataset.orderProduct = product.code;
     order.textContent = 'Заказать';
-    actions.append(details, order);
+    actions.append(details, createCartButton(product), order);
     card.append(preview, author, title, description, price, actions);
     homeGrid.append(card);
   }

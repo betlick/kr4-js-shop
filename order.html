@@ -12,7 +12,9 @@
     <link rel="stylesheet" href="css/style.css?v=player-layout-2" />
     <link rel="stylesheet" href="css/responsive.css?v=responsive-8" />
     <link rel="stylesheet" href="css/beat-theme.css?v=beat-18" />
+    <link rel="stylesheet" href="css/cart.css" />
     <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
     <script src="js/main.js?v=gallery-7" defer></script>
     <script src="js/validation.js" defer></script>
   </head>
@@ -43,6 +45,9 @@
             <li class="site-nav__item">
               <a class="site-nav__link" href="contacts.html">Контакты</a>
             </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="cart-count" data-cart-count>0</span></a>
+            </li>
           </ul>
         </nav>
       </div>
@@ -70,6 +75,12 @@
             <p class="order-form__note order-form__field--wide">
               Поля со звёздочкой * обязательны.
             </p>
+            <div class="order-form__field order-form__field--wide" data-order-cart hidden>
+              <h3>Товары из корзины</h3>
+              <ul data-order-cart-items></ul>
+              <p>Итого по учебным ценам: <strong data-order-cart-total></strong></p>
+              <a href="cart.html">Изменить корзину</a>
+            </div>
             <noscript class="order-form__field--wide">
               <p class="order-form__note">
                 Для проверки формы без перезагрузки страницы включите
@@ -251,6 +262,7 @@
         <p class="site-footer__note">© 2026 Beat Store.</p>
       </div>
     </footer>
+    <p class="cart-notice" data-cart-notice role="status" aria-live="polite" aria-atomic="true"></p>
     <a class="back-to-top" href="#top" aria-label="Вернуться наверх"
       >↑ Наверх</a
     >

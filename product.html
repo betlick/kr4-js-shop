@@ -12,7 +12,9 @@
     <link rel="stylesheet" href="css/style.css?v=player-layout-2" />
     <link rel="stylesheet" href="css/responsive.css?v=responsive-8" />
     <link rel="stylesheet" href="css/beat-theme.css?v=beat-18" />
+    <link rel="stylesheet" href="css/cart.css" />
     <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
     <script src="js/product.js?v=3" defer></script>
     <script src="js/main.js?v=gallery-7" defer></script>
     <script src="js/players.js?v=2" defer></script>
@@ -44,6 +46,9 @@
             </li>
             <li class="site-nav__item">
               <a class="site-nav__link" href="contacts.html">Контакты</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="cart-count" data-cart-count>0</span></a>
             </li>
           </ul>
         </nav>
@@ -113,6 +118,7 @@
           <p class="product-detail__price">Цена по запросу</p>
           <p class="product-detail__availability">● В каталоге</p>
           <div class="product-detail__actions">
+              <button class="button button--secondary" type="button" data-cart-add="1">В корзину</button>
             <a class="button button--primary" href="order.html?product=beat-01"
               >Оформить заявку</a
             >
@@ -197,6 +203,7 @@
           <p class="product-detail__price">Цена по запросу</p>
           <p class="product-detail__availability">● В каталоге</p>
           <div class="product-detail__actions">
+              <button class="button button--secondary" type="button" data-cart-add="2">В корзину</button>
             <a class="button button--primary" href="order.html?product=beat-02"
               >Оформить заявку</a
             >
@@ -282,6 +289,7 @@
           <p class="product-detail__price">Цена по запросу</p>
           <p class="product-detail__availability">● В каталоге</p>
           <div class="product-detail__actions">
+              <button class="button button--secondary" type="button" data-cart-add="3">В корзину</button>
             <a class="button button--primary" href="order.html?product=beat-03"
               >Оформить заявку</a
             >
@@ -367,6 +375,7 @@
           <p class="product-detail__price">Цена по запросу</p>
           <p class="product-detail__availability">● В каталоге</p>
           <div class="product-detail__actions">
+              <button class="button button--secondary" type="button" data-cart-add="4">В корзину</button>
             <a class="button button--primary" href="order.html?product=beat-04"
               >Оформить заявку</a
             >
@@ -451,6 +460,7 @@
         <p class="site-footer__note">© 2026 Beat Store.</p>
       </div>
     </footer>
+    <p class="cart-notice" data-cart-notice role="status" aria-live="polite" aria-atomic="true"></p>
     <a class="back-to-top" href="#top" aria-label="Вернуться наверх"
       >↑ Наверх</a
     >

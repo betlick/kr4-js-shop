@@ -66,7 +66,7 @@ if (moreProducts && typeof products !== 'undefined') {
     order.classList.add('button', 'button--primary');
     order.href = `order.html?product=${encodeURIComponent(product.code)}`;
     order.textContent = 'Оставить заявку';
-    actions.append(listen, order);
+    actions.append(listen, createCartButton(product), order);
     content.append(title, author, description, price, actions);
     // 3. Таблица характеристик текущего бита.
     const tableWrapper = document.createElement('div');

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Beat Store: каталог битов, прослушивание и заявка на покупку."
+    />
+    <title>Корзина — Beat Store</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css?v=player-layout-2" />
+    <link rel="stylesheet" href="css/responsive.css?v=responsive-8" />
+    <link rel="stylesheet" href="css/beat-theme.css?v=beat-18" />
+    <link rel="stylesheet" href="css/cart.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/main.js?v=gallery-7" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">Beat Store</a>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html">Главная</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="catalog.html">Каталог</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="product.html">О битах</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="order.html">Заявка</a>
+            </li>
+            <li class="site-nav__item">
+              <a
+                class="site-nav__link"
+                href="contacts.html"
+                >Контакты</a
+              >
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link site-nav__link--cart site-nav__link--active" aria-current="page" href="cart.html">Корзина <span class="cart-count" data-cart-count>0</span></a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="page-main" id="main-content" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a class="breadcrumbs__link" href="index.html">Главная</a>
+        <span class="breadcrumbs__current" aria-current="page">Корзина</span>
+      </nav>
+      <section class="section page-intro">
+        <h1 class="page-intro__title" id="cart-title" tabindex="-1">Корзина</h1>
+        <p class="section__description">Выбранные биты и количество сохраняются в этом браузере.</p>
+        <p>Расчёт по учебным ценам. Условия лицензии уточняются у автора.</p>
+      </section>
+      <noscript><p>Включите JavaScript, чтобы пользоваться корзиной.</p></noscript>
+      <section class="cart-empty" data-cart-empty hidden aria-label="Пустая корзина">
+        <p>В корзине пока ничего нет.</p>
+        <a class="button button--primary" href="catalog.html">Выбрать биты</a>
+      </section>
+      <section class="cart-items" data-cart-items aria-label="Товары в корзине"></section>
+      <section class="cart-summary" data-cart-summary hidden aria-label="Итого">
+        <p class="cart-summary__total">Итого: <strong data-cart-total>0 ₽</strong></p>
+        <a class="button button--primary" href="order.html?cart=1">Оформить заявку</a>
+        <button class="button button--secondary" type="button" data-cart-clear>Очистить корзину</button>
+      </section>
+    </main>
+    <footer class="site-footer" id="contacts">
+      <div class="site-footer__inner">
+        <div>
+          <a class="site-footer__logo" href="index.html">Beat Store</a>
+          <p class="site-footer__note">Каталог битов.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Разделы главной страницы">
+          <a href="index.html#advantages">Преимущества</a>
+          <a href="index.html#popular">Популярные биты</a>
+          <a href="index.html#faq">Вопросы и ответы</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+        <p class="site-footer__note">© 2026 Beat Store.</p>
+      </div>
+    </footer>
+    <p class="cart-notice" data-cart-notice role="status" aria-live="polite" aria-atomic="true"></p>
+    <a class="back-to-top" href="#top" aria-label="Вернуться наверх"
+      >↑ Наверх</a
+    >
+  </body>
+</html>
